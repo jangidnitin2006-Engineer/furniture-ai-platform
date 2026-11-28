@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EstimateAI — Professional Interior Estimation Platform</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ── SIDEBAR NAVIGATION ─────────────────────────────────────────── -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">EA</div>
+        <div>
+          <div class="brand-title">NSC Interiors</div>
+          <div class="brand-subtitle">Interior Estimator</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" onclick="switchView('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a class="nav-link" onclick="switchView('projects')">
+          <span class="nav-icon">📁</span> Projects
+        </a>
+        <a class="nav-link" onclick="switchView('upload')">
+          <span class="nav-icon">🏗️</span> AI Floorplan & New
+        </a>
+        <a class="nav-link" onclick="switchView('quotes')">
+          <span class="nav-icon">📋</span> Quotations
+        </a>
+        <a class="nav-link" onclick="switchView('materials')">
+          <span class="nav-icon">🧱</span> Material Rates
+        </a>
+        <a class="nav-link" onclick="switchView('settings')">
+          <span class="nav-icon">⚙️</span> Company Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatar">NP</div>
+          <div>
+            <div style="font-weight:700; font-size:12px;" id="userName">NP Interiors</div>
+            <div style="font-size:11px; color:var(--text-muted);" id="userRole">Nitin Patel</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN CONTENT AREA ──────────────────────────────────────────── -->
+    <main class="main-content">
+
+      <!-- 1. DASHBOARD VIEW -->
+      <div id="view-dashboard" class="page-view">
+        <header class="page-header">
+          <div>
+            <div style="font-size:11px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:2px;">ESTIMATEAI PLATFORM</div>
+            <h1 class="page-title" id="dashGreeting">Good morning, Nitin 👋</h1>
+            <p class="page-subtitle" id="dashDate">Friday, 4 September 2026</p>
+          </div>
+          <button class="btn-primary" onclick="switchView('upload')">➕ New Project</button>
+        </header>
+
+        <div class="view-container">
+          <!-- Stat cards -->
+          <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;">
+            <div class="stat-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="icon-box" style="background:rgba(193,127,80,0.1); color:var(--accent);">📁</div>
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Projects</span>
+              </div>
+              <div style="font-size:24px; font-weight:800;" id="statTotalProjects">0</div>
+              <div style="font-size:12px; color:var(--accent);" id="statDraftsCount">0 drafts</div>
+            </div>
+
+            <div class="stat-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="icon-box" style="background:rgba(74,111,165,0.1); color:var(--blue);">📋</div>
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Pending Quotes</span>
+              </div>
+              <div style="font-size:24px; font-weight:800;" id="statPendingQuotes">0</div>
+              <div style="font-size:12px; color:var(--blue);" id="statPendingVal">₹0</div>
+            </div>
+
+            <div class="stat-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="icon-box" style="background:rgba(74,124,89,0.1); color:var(--green);">💰</div>
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Approved Value</span>
+              </div>
+              <div style="font-size:24px; font-weight:800; color:var(--green);" id="statApprovedRevenue">₹0</div>
+              <div style="font-size:12px; color:var(--green);" id="statApprovedCount">0 projects</div>
+            </div>
+
+            <div class="stat-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="icon-box" style="background:rgba(184,137,43,0.1); color:var(--gold);">📈</div>
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Avg Project</span>
+              </div>
+              <div style="font-size:24px; font-weight:800; color:var(--gold);" id="statAvgValue">₹0</div>
+              <div style="font-size:12px; color:var(--gold);">Per estimate</div>
+            </div>
+          </div>
+
+          <!-- Main Dashboard Split -->
+          <div style="display:grid; grid-template-columns: 1fr 300px; gap:20px;">
+            <!-- Recent Projects Card -->
+            <div class="card" style="padding:0; overflow:hidden;">
+              <div style="padding:16px 20px; border-bottom:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-weight:700; font-size:14px;">Recent Projects</span>
+                <a style="font-size:12px; color:var(--accent); font-weight:600; cursor:pointer;" onclick="switchView('projects')">View All →</a>
+              </div>
+              <div id="dashboardProjectsList">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+              <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--text-muted); letter-spacing:0.06em; margin-bottom:14px;">Quick Actions</div>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="action-btn" onclick="switchView('upload')" style="display:flex; gap:12px; padding:12px; border-radius:8px; background:var(--bg-subtle); cursor:pointer;">
+                  <span style="font-size:20px;">🏗️</span>
+                  <div>
+                    <div style="font-weight:600; font-size:13px;">AI Floorplan Analysis</div>
+                    <div style="font-size:11px; color:var(--text-muted);">Upload plan & auto-estimate</div>
+                  </div>
+                </div>
+                <div class="action-btn" onclick="switchView('quotes')" style="display:flex; gap:12px; padding:12px; border-radius:8px; background:var(--bg-subtle); cursor:pointer;">
+                  <span style="font-size:20px;">📤</span>
+                  <div>
+                    <div style="font-weight:600; font-size:13px;">Manage Quotes</div>
+                    <div style="font-size:11px; color:var(--text-muted);">PDFs & WhatsApp links</div>
+                  </div>
+                </div>
+                <div class="action-btn" onclick="switchView('materials')" style="display:flex; gap:12px; padding:12px; border-radius:8px; background:var(--bg-subtle); cursor:pointer;">
+                  <span style="font-size:20px;">🧱</span>
+                  <div>
+                    <div style="font-weight:600; font-size:13px;">Material Rate Matrix</div>
+                    <div style="font-size:11px; color:var(--text-muted);">Economy, Std, Premium rates</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. PROJECTS LIST VIEW -->
+      <div id="view-projects" class="page-view" style="display:none;">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Projects</h1>
+            <p class="page-subtitle">Manage all client estimation projects</p>
+          </div>
+          <button class="btn-primary" onclick="switchView('upload')">➕ New Project</button>
+        </header>
+
+        <div class="view-container">
+          <div style="display:flex; gap:16px; margin-bottom:20px; align-items:center; flex-wrap:wrap;">
+            <div style="flex:1; min-width:240px;">
+              <input type="text" id="projectSearch" class="input-field" placeholder="🔍 Search projects by name, client, phone..." onkeyup="renderProjects()">
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-outline active" onclick="filterProjectsStatus('all', this)">All</button>
+              <button class="btn-outline" onclick="filterProjectsStatus('draft', this)">Drafts</button>
+              <button class="btn-outline" onclick="filterProjectsStatus('analyzed', this)">Analyzed</button>
+              <button class="btn-outline" onclick="filterProjectsStatus('quoted', this)">Quoted</button>
+              <button class="btn-outline" onclick="filterProjectsStatus('approved', this)">Approved</button>
+            </div>
+          </div>
+
+          <div id="projectsGrid" style="display:grid; grid-template-columns:repeat(2,1fr); gap:16px;">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. AI FLOORPLAN WIZARD VIEW -->
+      <div id="view-upload" class="page-view" style="display:none;">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">New Project & AI Estimation</h1>
+            <p class="page-subtitle">3-Step AI floor plan analysis and automatic cost generator</p>
+          </div>
+        </header>
+
+        <div class="view-container" style="max-width:760px; margin:0 auto;">
+          <!-- Step Indicator Bar -->
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; position:relative;">
+            <div style="position:absolute; top:18px; left:40px; right:40px; height:2px; background:var(--border-default); z-index:1;"></div>
+            <div id="wizardStepLine" style="position:absolute; top:18px; left:40px; width:0%; height:2px; background:var(--accent); z-index:2; transition:width 0.3s ease;"></div>
+
+            <div style="z-index:3; text-align:center;">
+              <div class="step-num active" id="stepNum1" style="width:36px; height:36px; border-radius:50%; background:var(--accent); color:white; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 6px;">1</div>
+              <div style="font-size:12px; font-weight:600; color:var(--text-primary);">Details</div>
+            </div>
+            <div style="z-index:3; text-align:center;">
+              <div class="step-num" id="stepNum2" style="width:36px; height:36px; border-radius:50%; background:var(--bg-muted); color:var(--text-muted); font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 6px;">2</div>
+              <div style="font-size:12px; font-weight:600; color:var(--text-muted);">Floor Plan</div>
+            </div>
+            <div style="z-index:3; text-align:center;">
+              <div class="step-num" id="stepNum3" style="width:36px; height:36px; border-radius:50%; background:var(--bg-muted); color:var(--text-muted); font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 6px;">3</div>
+              <div style="font-size:12px; font-weight:600; color:var(--text-muted);">AI Review</div>
+            </div>
+          </div>
+
+          <!-- Wizard Step 1: Client & Budget Details -->
+          <div id="wizardStep1" class="card">
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:16px;">Step 1 — Project & Client Information</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="field-label">Project Name</label>
+                <input type="text" id="wProjName" class="input-field" placeholder="e.g. 3BHK Luxury Villa Interior">
+              </div>
+              <div>
+                <label class="field-label">Client Name</label>
+                <input type="text" id="wClientName" class="input-field" placeholder="e.g. Rajesh Sharma">
+              </div>
+              <div>
+                <label class="field-label">Phone Number</label>
+                <input type="text" id="wClientPhone" class="input-field" placeholder="e.g. +91 98765 43210">
+              </div>
+              <div>
+                <label class="field-label">Email Address</label>
+                <input type="text" id="wClientEmail" class="input-field" placeholder="e.g. rajesh@gmail.com">
+              </div>
+            </div>
+
+            <div style="margin-bottom:20px;">
+              <label class="field-label">Property Address / Site Location</label>
+              <input type="text" id="wAddress" class="input-field" placeholder="e.g. Flat 402, Prestige Lakeside, Whitefield, Bengaluru">
+            </div>
+
+            <label class="field-label" style="margin-bottom:10px;">Select Interior Budget Tier</label>
+            <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px;">
+              <div class="tier-card active" onclick="selectTier('economy', this)" style="border:2px solid var(--accent); background:var(--accent-subtle); padding:14px; border-radius:10px; cursor:pointer;">
+                <div style="font-weight:700; font-size:14px; color:var(--accent);">Economy</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Essential finishes & laminate work</div>
+                <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-top:8px;">₹650–₹900 / sqft</div>
+              </div>
+              <div class="tier-card" onclick="selectTier('standard', this)" style="border:1px solid var(--border-default); padding:14px; border-radius:10px; cursor:pointer;">
+                <div style="font-weight:700; font-size:14px; color:var(--blue);">Standard</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Veneer, acrylic & false ceiling</div>
+                <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-top:8px;">₹1,100–₹1,500 / sqft</div>
+              </div>
+              <div class="tier-card" onclick="selectTier('premium', this)" style="border:1px solid var(--border-default); padding:14px; border-radius:10px; cursor:pointer;">
+                <div style="font-weight:700; font-size:14px; color:var(--gold);">Premium</div>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;">Luxury marble, PU finish & automation</div>
+                <div style="font-size:12px; font-weight:700; color:var(--text-primary); margin-top:8px;">₹2,000–₹3,200 / sqft</div>
+              </div>
+            </div>
+
+            <button class="btn-primary" style="width:100%; justify-content:center;" onclick="goWizardStep(2)">Continue to Floor Plan →</button>
+          </div>
+
+          <!-- Wizard Step 2: Upload Zone & AI Simulation -->
+          <div id="wizardStep2" class="card" style="display:none;">
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:16px;">Step 2 — Upload Floor Plan Image or PDF</h3>
+            <div class="upload-zone" id="dropZone" onclick="triggerFileInput()">
+              <div style="font-size:40px; margin-bottom:12px;">📄</div>
+              <div style="font-size:15px; font-weight:700; color:var(--text-primary);">Click or Drag Floorplan Here</div>
+              <div style="font-size:12px; color:var(--text-muted); margin-top:4px;">Supports JPG, PNG, Architectural Blueprints & CAD PDFs (Max 25MB)</div>
+              <input type="file" id="floorplanInput" style="display:none;" onchange="handleFileSelected(this)">
+            </div>
+
+            <div id="aiProgressSection" style="display:none; margin-top:24px; padding:20px; background:var(--bg-subtle); border-radius:12px;">
+              <div style="font-weight:700; font-size:14px; margin-bottom:12px; display:flex; align-items:center; gap:8px;">
+                <span class="spinner" style="display:inline-block; animation:spin 1s linear infinite;">🧠</span> AI Vision Engine Analyzing Rooms...
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px; font-size:12px;">
+                <div id="aiStep1" style="color:var(--text-muted);">⌛ 1. Segmenting wall vectors & room contours...</div>
+                <div id="aiStep2" style="color:var(--text-muted);">⌛ 2. Calculating sqft dimensions & room types...</div>
+                <div id="aiStep3" style="color:var(--text-muted);">⌛ 3. Running Scikit-learn Cost Estimator Model...</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; margin-top:24px;">
+              <button class="btn-outline" onclick="goWizardStep(1)">← Back</button>
+              <button class="btn-primary" onclick="runAIFloorplanAnalysis()">Run AI Analysis ✨</button>
+            </div>
+          </div>
+
+          <!-- Wizard Step 3: Review Detected Rooms & Save -->
+          <div id="wizardStep3" class="card" style="display:none;">
+            <div style="background:var(--green-subtle); border:1px solid rgba(74,124,89,0.3); border-radius:10px; padding:16px; margin-bottom:20px; color:var(--green);">
+              <div style="font-weight:700; font-size:14px;">✓ AI Room Analysis Complete!</div>
+              <div style="font-size:12px; margin-top:2px;">Detected 5 rooms with 1,280 sqft total carpet area. Review or adjust sqft below:</div>
+            </div>
+
+            <h4 style="font-size:14px; font-weight:700; margin-bottom:12px;">Detected Room Breakdown</h4>
+            <div id="detectedRoomsList" style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px;">
+              <!-- Injected by JS -->
+            </div>
+
+            <div style="padding:14px; background:var(--accent-subtle); border:1px solid var(--accent-border); border-radius:10px; display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+              <div>
+                <div style="font-size:11px; text-transform:uppercase; font-weight:700; color:var(--accent);">ML ESTIMATED PROJECT COST</div>
+                <div style="font-size:22px; font-weight:800; color:var(--gold);" id="wizardPredictedCost">₹14,50,000</div>
+              </div>
+              <button class="btn-primary" style="background:var(--gold);" onclick="saveWizardProject()">Save & Generate Proposal 🚀</button>
+            </div>
+
+            <div style="display:flex; justify-content:flex-start;">
+              <button class="btn-outline" onclick="goWizardStep(2)">← Back to Floorplan</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4. PROJECT DETAIL VIEW -->
+      <div id="view-project-detail" class="page-view" style="display:none;">
+        <header class="page-header">
+          <div>
+            <a style="font-size:12px; color:var(--accent); font-weight:600; cursor:pointer;" onclick="switchView('projects')">← Back to Projects</a>
+            <h1 class="page-title" id="pdTitle">Project Detail</h1>
+            <p class="page-subtitle" id="pdClientInfo">Client Info</p>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-outline" onclick="exportProjectPDF()">📄 Download PDF</button>
+            <button class="btn-primary" onclick="generateProjectQuote()">📋 Generate Quotation</button>
+          </div>
+        </header>
+
+        <div class="view-container">
+          <div class="tab-bar">
+            <div class="tab-item active" onclick="switchDetailTab('overview', this)">Overview</div>
+            <div class="tab-item" onclick="switchDetailTab('rooms', this)">Room Breakdown</div>
+            <div class="tab-item" onclick="switchDetailTab('materials', this)">Material Estimates</div>
+            <div class="tab-item" onclick="switchDetailTab('quote', this)">Quotation Preview</div>
+          </div>
+
+          <div id="pdTabOverview">
+            <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:24px;">
+              <div class="stat-card">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Carpet Area</div>
+                <div style="font-size:20px; font-weight:800;" id="pdStatArea">0 sqft</div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Total Estimate</div>
+                <div style="font-size:20px; font-weight:800; color:var(--gold);" id="pdStatCost">₹0</div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Budget Tier</div>
+                <div style="font-size:20px; font-weight:800; text-transform:capitalize;" id="pdStatBudget">Standard</div>
+              </div>
+              <div class="stat-card">
+                <div style="font-size:11px; color:var(--text-muted); font-weight:700; text-transform:uppercase;">Status</div>
+                <div style="font-size:20px; font-weight:800;" id="pdStatStatus">Draft</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:15px; font-weight:700; margin-bottom:14px;">Project Timeline Pipeline</h3>
+              <div style="display:flex; justify-content:space-between; align-items:center; position:relative; padding:10px 20px;">
+                <div style="text-align:center;">
+                  <div style="width:28px; height:28px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; margin:0 auto 4px; font-weight:700; font-size:12px;">✓</div>
+                  <div style="font-size:12px; font-weight:600;">Draft</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="width:28px; height:28px; border-radius:50%; background:var(--accent); color:white; display:flex; align-items:center; justify-content:center; margin:0 auto 4px; font-weight:700; font-size:12px;">✓</div>
+                  <div style="font-size:12px; font-weight:600;">Analyzed</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="width:28px; height:28px; border-radius:50%; background:var(--bg-muted); color:var(--text-muted); display:flex; align-items:center; justify-content:center; margin:0 auto 4px; font-weight:700; font-size:12px;">3</div>
+                  <div style="font-size:12px; font-weight:600; color:var(--text-muted);">Quoted</div>
+                </div>
+                <div style="text-align:center;">
+                  <div style="width:28px; height:28px; border-radius:50%; background:var(--bg-muted); color:var(--text-muted); display:flex; align-items:center; justify-content:center; margin:0 auto 4px; font-weight:700; font-size:12px;">4</div>
+                  <div style="font-size:12px; font-weight:600; color:var(--text-muted);">Approved</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="pdTabRooms" style="display:none;">
+            <div id="pdRoomsContainer">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <div id="pdTabQuote" style="display:none;">
+            <div id="pdQuotePreview">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. QUOTATIONS MANAGER VIEW -->
+      <div id="view-quotes" class="page-view" style="display:none;">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Quotations Manager</h1>
+            <p class="page-subtitle">Track, share via WhatsApp, export PDF proposals</p>
+          </div>
+        </header>
+
+        <div class="view-container">
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:24px;">
+            <div class="stat-card">
+              <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Total Quotes Value</div>
+              <div style="font-size:22px; font-weight:800; color:var(--gold);" id="quotesTotalVal">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Pending Acceptance</div>
+              <div style="font-size:22px; font-weight:800; color:var(--blue);" id="quotesPendingVal">₹0</div>
+            </div>
+            <div class="stat-card">
+              <div style="font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Accepted / Signed</div>
+              <div style="font-size:22px; font-weight:800; color:var(--green);" id="quotesAcceptedVal">₹0</div>
+            </div>
+          </div>
+
+          <div id="quotesList">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. MATERIAL RATES MATRIX VIEW -->
+      <div id="view-materials" class="page-view" style="display:none;">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Material Rate Database</h1>
+            <p class="page-subtitle">Standardized unit prices across Economy, Standard & Premium tiers</p>
+          </div>
+        </header>
+
+        <div class="view-container">
+          <div style="display:grid; grid-template-columns:1fr 280px; gap:20px;">
+            <div class="card" style="padding:0; overflow:hidden;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Material / Work Item</th>
+                    <th>Unit</th>
+                    <th style="color:var(--green);">Economy (₹)</th>
+                    <th style="color:var(--blue);">Standard (₹)</th>
+                    <th style="color:var(--gold);">Premium (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="materialsTableBody">
+                  <!-- Injected by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <h4 style="font-weight:700; font-size:14px; margin-bottom:12px;">Quick Room Rate Calculator</h4>
+              <div style="margin-bottom:12px;">
+                <label class="field-label">Carpet Area (sqft)</label>
+                <input type="number" id="calcSqft" class="input-field" value="250" oninput="calculateRateEstimate()">
+              </div>
+              <div style="margin-bottom:16px;">
+                <label class="field-label">Room Type</label>
+                <select id="calcRoomType" class="input-field" onchange="calculateRateEstimate()">
+                  <option value="living">Living Room</option>
+                  <option value="bedroom">Master Bedroom</option>
+                  <option value="kitchen">Kitchen</option>
+                  <option value="bathroom">Bathroom</option>
+                </select>
+              </div>
+
+              <div style="padding:12px; background:var(--bg-subtle); border-radius:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                  <span>Economy Est:</span> <strong style="color:var(--green);" id="calcEcoVal">₹1,62,500</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                  <span>Standard Est:</span> <strong style="color:var(--blue);" id="calcStdVal">₹3,00,000</strong>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:12px;">
+                  <span>Premium Est:</span> <strong style="color:var(--gold);" id="calcPremVal">₹5,75,000</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. COMPANY SETTINGS VIEW -->
+      <div id="view-settings" class="page-view" style="display:none;">
+        <header class="page-header">
+          <div>
+            <h1 class="page-title">Company Settings</h1>
+            <p class="page-subtitle">Configure business profile, GSTIN, branding, and quote defaults</p>
+          </div>
+        </header>
+
+        <div class="view-container" style="max-width:720px;">
+          <div class="card">
+            <h3 style="font-size:16px; font-weight:700; margin-bottom:16px;">Company Profile & Quotation Branding</h3>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
+              <div>
+                <label class="field-label">Company Name</label>
+                <input type="text" id="sCompName" class="input-field" value="NP Interiors">
+              </div>
+              <div>
+                <label class="field-label">Owner / Proprietor Name</label>
+                <input type="text" id="sOwnerName" class="input-field" value="Nitin Patel">
+              </div>
+              <div>
+                <label class="field-label">Business Phone</label>
+                <input type="text" id="sPhone" class="input-field" value="+91 98765 00000">
+              </div>
+              <div>
+                <label class="field-label">Official Email</label>
+                <input type="text" id="sEmail" class="input-field" value="info@npinteriors.com">
+              </div>
+              <div>
+                <label class="field-label">GSTIN Number</label>
+                <input type="text" id="sGstin" class="input-field" value="29ABCDE1234F1Z5">
+              </div>
+              <div>
+                <label class="field-label">Website</label>
+                <input type="text" id="sWebsite" class="input-field" value="www.npinteriors.com">
+              </div>
+            </div>
+
+            <div style="margin-bottom:24px;">
+              <label class="field-label">Office Address</label>
+              <textarea id="sAddress" class="input-field" rows="3">Bengaluru, Karnataka</textarea>
+            </div>
+
+            <button class="btn-primary" onclick="saveSettingsForm()">💾 Save Company Profile</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Toast Notification element -->
+  <div id="toast" class="toast">Notification Message</div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
