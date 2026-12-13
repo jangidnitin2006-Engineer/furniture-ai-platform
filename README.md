@@ -143,5 +143,5 @@ curl -X POST http://localhost:5000/api/predict \
 
 ## 👤 Author
 
-**Nitin Jangid**: NP Interiors
+**Nitin Jangid**: NSC Interiors
 GitHub: [@jangidnitin2006-Engineer](https://github.com/jangidnitin2006-Engineer)
