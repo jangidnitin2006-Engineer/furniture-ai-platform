@@ -95,4 +95,4 @@ interior-estimation-python/
 ---
 
 ## 📞 Contact
-NP Interiors — Nitin Patel
+NP Interiors — Nitin Jangid
